@@ -1,0 +1,16 @@
+/audio/
+/listening-papers/
+/ZhuaJin-CET-6-audio/
+/.local/
+__pycache__/
+*.pyc
+*.mp3
+*.m4a
+*.pdf
+*.zip
+*.7z
+*备份*.json
+*AI复盘*.md
+.env
+Thumbs.db
+.DS_Store

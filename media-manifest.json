@@ -1,0 +1,381 @@
+{
+  "package": "ZhuaJin-CET-6-audio",
+  "version": "2026-11-30",
+  "files": [
+    {
+      "path": "audio/cet6-2012-06-1.mp3",
+      "bytes": 25504287,
+      "sha256": "04621c02d7cfbc26aed2f87a1cfdf133b01a33fb9c2c6b935f7cf2dc1eb1a5a1"
+    },
+    {
+      "path": "audio/cet6-2012-12-1.mp3",
+      "bytes": 25589551,
+      "sha256": "2343d961d6e7d4195bfe03d37068cb9fae7b30f732fccebef0804a92f0ef4a68"
+    },
+    {
+      "path": "audio/cet6-2013-06-2.mp3",
+      "bytes": 26291755,
+      "sha256": "3eff5e00df6a09eba356a4a6eb616c99542f99278c96d56594127e26f203ae0a"
+    },
+    {
+      "path": "audio/cet6-2013-12-1.mp3",
+      "bytes": 27256980,
+      "sha256": "b2ae20b261512d3477a7f19d183caad1f109b1b72ab3c2ac7c207b3534d3f029"
+    },
+    {
+      "path": "audio/cet6-2013-12-2.mp3",
+      "bytes": 27665807,
+      "sha256": "f65f9bdc34e6e6f3ca6d2f7368d66f6de33c6bda786ddf46c76c2f0ad9d70b6b"
+    },
+    {
+      "path": "audio/cet6-2014-06-1.mp3",
+      "bytes": 26365283,
+      "sha256": "720d47e4918a0a64558f22ae5cd469f61e8b762aa3530babe9b97ec8bf6054fb"
+    },
+    {
+      "path": "audio/cet6-2014-06-2.mp3",
+      "bytes": 25316206,
+      "sha256": "cce087375f919dfed396aa0771216005270bd760e955d230e0fa78f9d4bdcc01"
+    },
+    {
+      "path": "audio/cet6-2014-06-3.mp3",
+      "bytes": 27554377,
+      "sha256": "aee777fa1d6a3a0706eddeabc4ca8244f84de31c9704f937ec03c6bf393a5ca2"
+    },
+    {
+      "path": "audio/cet6-2014-12-1.mp3",
+      "bytes": 19447520,
+      "sha256": "69574e265c6bf45800687d3e625de97082e108f01318a455de477b098860fc98"
+    },
+    {
+      "path": "audio/cet6-2014-12-2.mp3",
+      "bytes": 26270406,
+      "sha256": "589b6e44506e992be22d108755b2f255ed9200a920184f7dbd2c8ab8f63c5b7c"
+    },
+    {
+      "path": "audio/cet6-2015-06-1.mp3",
+      "bytes": 18394361,
+      "sha256": "863da3711c515a9a5a68c459a843e2a4f3c0367f2553b62518693e309e68b904"
+    },
+    {
+      "path": "audio/cet6-2015-06-2.mp3",
+      "bytes": 19740141,
+      "sha256": "017de8dffe813b535d207a60cff99ef7414e3ac91418dac4a241c38bb3e40e8a"
+    },
+    {
+      "path": "audio/cet6-2015-06-3.mp3",
+      "bytes": 17858086,
+      "sha256": "a107d5ad4baa2f55a6ae3697a327c12a97d4f45b521f201246eb0484c0102c6a"
+    },
+    {
+      "path": "audio/cet6-2015-12-1.mp3",
+      "bytes": 19536386,
+      "sha256": "d2171487acfc390e6430e486bfc2395e820b77225aaa2736742cfa3137efb2c8"
+    },
+    {
+      "path": "audio/cet6-2015-12-2.mp3",
+      "bytes": 19901211,
+      "sha256": "492fe47325d6b10e12de998e5fbd2d21b9e04c086693f97ed2d9f0458bb8e163"
+    },
+    {
+      "path": "audio/cet6-2015-12-3.mp3",
+      "bytes": 19356401,
+      "sha256": "bb875e842c170f02420643f78eaebbbfcddc936ec3d1658f2755caa226faf221"
+    },
+    {
+      "path": "audio/cet6-2016-06-1.mp3",
+      "bytes": 25225426,
+      "sha256": "2ea3344b91f1b6c698ff97fc915e552fb239952cdec76ebdcb4ed152f2d9c614"
+    },
+    {
+      "path": "audio/cet6-2016-06-2.mp3",
+      "bytes": 26349318,
+      "sha256": "c97bce44bfb96cd6084ef26f22396f90e84dcf9b9174672926970d6cde898e47"
+    },
+    {
+      "path": "audio/cet6-2016-12-1.mp3",
+      "bytes": 25868969,
+      "sha256": "3e58f1fc7e8e441a1221dc58ada98ff30ad4687a97498491580855bad376f89a"
+    },
+    {
+      "path": "audio/cet6-2016-12-2.mp3",
+      "bytes": 20106847,
+      "sha256": "cdf6456f7c9fae9a160c1234b734742d7184bb5373710ae1fd3abb9aea9c99c5"
+    },
+    {
+      "path": "audio/cet6-2017-06-1.mp3",
+      "bytes": 19293414,
+      "sha256": "47e9f5cf65a7ce428abbc4f348815a794203fc8d0dd6e74e0883d7f6a01e777b"
+    },
+    {
+      "path": "audio/cet6-2017-06-2.mp3",
+      "bytes": 26842752,
+      "sha256": "f2c4484553376d88557b907d511658053e0aaa35ca8a86c32bbf2d105d40fd61"
+    },
+    {
+      "path": "audio/cet6-2017-12-1.mp3",
+      "bytes": 19220504,
+      "sha256": "576eb0e14692051f5fe2506af484f099cf38c5bad584cd8028792e69f1cb8972"
+    },
+    {
+      "path": "audio/cet6-2017-12-2.mp3",
+      "bytes": 26012108,
+      "sha256": "e148f82889c8442a765bbc62febcc0b7409cd4b6d1753664a0061ca13f93f2eb"
+    },
+    {
+      "path": "audio/cet6-2018-06-1.mp3",
+      "bytes": 19808668,
+      "sha256": "b5508db99a027a26e1681d992853fb166b798dce136ee4c858770fa47ff815dd"
+    },
+    {
+      "path": "audio/cet6-2018-06-2.mp3",
+      "bytes": 26426475,
+      "sha256": "296a2ea17b21579444eace6f2f02e77403b9a7eb51f078f18e3d7905a09c05ce"
+    },
+    {
+      "path": "audio/cet6-2018-12-1.mp3",
+      "bytes": 19393948,
+      "sha256": "256645feec22b7068709030cf8e55228c773d1bcb683fe654ff5e51c7f625b10"
+    },
+    {
+      "path": "audio/cet6-2018-12-2.mp3",
+      "bytes": 25286949,
+      "sha256": "23637f16290789ec3040df168ae74a534b330b5e53811a2aa9fc9453a3768d90"
+    },
+    {
+      "path": "audio/cet6-2019-06-1.mp3",
+      "bytes": 26435533,
+      "sha256": "607cf049dc20bb3a8325b8ced5bc31b0904c26114d6fd15a276453da00a93794"
+    },
+    {
+      "path": "audio/cet6-2019-06-2.mp3",
+      "bytes": 26737717,
+      "sha256": "84a1d2bf4f31707717e9189ad7c7752043a939f9c5f08f2624316cd7936eb840"
+    },
+    {
+      "path": "audio/cet6-2019-12-1.m4a",
+      "bytes": 20536682,
+      "sha256": "d6528c4f3b576565401abca23068a67bcf1040462ad0cdab48494e4acfa572dc"
+    },
+    {
+      "path": "audio/cet6-2019-12-2.m4a",
+      "bytes": 20463287,
+      "sha256": "7e19002de199b1e17fdaf4d2a22a21ddfc5ee85ad76ed9d5a26d4d10cc9c2cd0"
+    },
+    {
+      "path": "audio/cet6-2020-07-1.mp3",
+      "bytes": 25779129,
+      "sha256": "e6e41563d5e62ff102c6c876d05bb13a0f458bf0868d18c27eabd53e51ce01bd"
+    },
+    {
+      "path": "audio/cet6-2020-09-1.mp3",
+      "bytes": 27178343,
+      "sha256": "4f7908dd62479df5c038cd87ac8fa360a24120ff88dc5076d50fe75df402a420"
+    },
+    {
+      "path": "audio/cet6-2020-12-1.mp3",
+      "bytes": 12324716,
+      "sha256": "591def89e9b41b7b3639ae9d2ee141514655bf26f481d6a15d6f676681fb95f7"
+    },
+    {
+      "path": "audio/cet6-2020-12-2.mp3",
+      "bytes": 19203692,
+      "sha256": "53d1d3a7a59ecfda4d32e9dfa8dc4070077a705f915a229fa6b97b5098415587"
+    },
+    {
+      "path": "audio/cet6-2021-06-1.mp3",
+      "bytes": 27043456,
+      "sha256": "58e3c657a59790f30c3c15f5028bc6017ae3688d315f47e66cb29cb5b3bd83d7"
+    },
+    {
+      "path": "audio/cet6-2021-06-2.mp3",
+      "bytes": 20426800,
+      "sha256": "3ed6ceae02bfebb6206d97bfdcb1249ef2834b60475829953a3836a2b406e571"
+    },
+    {
+      "path": "audio/cet6-2021-12-1.mp3",
+      "bytes": 19044491,
+      "sha256": "25eba22f9f8fcd17c832ce8d6deb7c1588b0819d6f74d2d0ff24b8478db45b28"
+    },
+    {
+      "path": "audio/cet6-2021-12-2.mp3",
+      "bytes": 19520555,
+      "sha256": "1ac1c398d8e51de813c6fe4ebb4b17eabcb19d07cbf48727b00e75a757f40da7"
+    },
+    {
+      "path": "audio/cet6-2022-06-1.m4a",
+      "bytes": 13944033,
+      "sha256": "baf049101a22b4b7077ad0a76c0e0145e4cea2aae9033378ee9da107eb13e1e2"
+    },
+    {
+      "path": "audio/cet6-2022-09-1.m4a",
+      "bytes": 19810399,
+      "sha256": "de58e290935b7bac33ce60eb2f7754be583f3362c8f09c47dff6149c6864e350"
+    },
+    {
+      "path": "audio/cet6-2022-12-1.m4a",
+      "bytes": 19911175,
+      "sha256": "3c44ab29e498f31d6fd3fe4161b100b95d4aefbe1058ec746caec61adf2f2fda"
+    },
+    {
+      "path": "audio/cet6-2022-12-2.m4a",
+      "bytes": 19307494,
+      "sha256": "765025e97ae8a0860713a27b1504394d738722a11ee0e891ea9ccc02a1e07a5a"
+    },
+    {
+      "path": "audio/cet6-2023-03-1.m4a",
+      "bytes": 19174050,
+      "sha256": "2060d40a1fddcb0dfc1815a87f65da0328a89ccaa1b038adb3f5f4745c022c3b"
+    },
+    {
+      "path": "audio/cet6-2023-06-1.m4a",
+      "bytes": 20119016,
+      "sha256": "2cf3e68b98488d9f091bbf27aea208ee5567e2c0cbc8e2af0aae2d2e23b6dd48"
+    },
+    {
+      "path": "audio/cet6-2023-06-2.m4a",
+      "bytes": 20119815,
+      "sha256": "ec04e996cc9f92d13f6803fdc5c236f5c81402b5524ba301f0ca595df8e05b9c"
+    },
+    {
+      "path": "audio/cet6-2023-12-1.mp3",
+      "bytes": 25037186,
+      "sha256": "6052ef47f32eb1266662f3d79943788dcfb8ba32184a80b46d5300e02d179b18"
+    },
+    {
+      "path": "audio/cet6-2023-12-2.mp3",
+      "bytes": 26782296,
+      "sha256": "bae36904fedd45cace90a2c29f4ab3e5eac99019e605b7c166774ef006476cf0"
+    },
+    {
+      "path": "audio/cet6-2024-06-1.mp3",
+      "bytes": 26042619,
+      "sha256": "dd8da03f9db85775477f9e52812cbfdce730bddd5a655b3d9291d5fd11d5f0b9"
+    },
+    {
+      "path": "audio/cet6-2024-06-2.mp3",
+      "bytes": 25051663,
+      "sha256": "567dbc02bd43db06e7be7074f2c30c5f1d5a8a152db5c5d1a4430167a6cafc22"
+    },
+    {
+      "path": "audio/cet6-2024-12-1.mp3",
+      "bytes": 28292271,
+      "sha256": "1819b568e67c6a2dcd964e2b90faf51739ade4dccd8adc31cb1c6d4657cd371a"
+    },
+    {
+      "path": "audio/cet6-2024-12-2.mp3",
+      "bytes": 25607208,
+      "sha256": "9af5da63ad6bb54d693f094a7f5536ad5dc8f57eaf4914815cdddb82637bc138"
+    },
+    {
+      "path": "audio/cet6-2025-06-1.mp3",
+      "bytes": 18857236,
+      "sha256": "d25f3a382724492d4a2808392854438c60e9002fddde56a3e6829424cb8431f0"
+    },
+    {
+      "path": "audio/cet6-2025-06-2.mp3",
+      "bytes": 18973052,
+      "sha256": "7b5f38f7046286f2aaead206a7409a48c49c151e02376300796016d2e41e2a10"
+    },
+    {
+      "path": "audio/cet6-2025-12-1.mp3",
+      "bytes": 37060775,
+      "sha256": "7da0ff4ec10d0ac8fe1fc5aae6b79e05c64dd9a00557b2582e45f5f7e6f554e1"
+    },
+    {
+      "path": "audio/cet6-2025-12-2.mp3",
+      "bytes": 25163452,
+      "sha256": "902d5075868b33864cbbd3113ac1c4f4ee443d77b4886eee11792085f466de95"
+    },
+    {
+      "path": "audio/cet6-2026-06-1.mp3",
+      "bytes": 20225317,
+      "sha256": "408b12bf018af7053270b270d51267e901f17a7ea8d5b87f528d733352b8b4bd"
+    },
+    {
+      "path": "audio/cet6-2026-06-2.mp3",
+      "bytes": 10868300,
+      "sha256": "5dd4b83a1dbdce478e5df20e89402113a60ae1222e7af314d4c51d7eb9df6b88"
+    },
+    {
+      "path": "listening-papers/cet6-2012-06-1.pdf",
+      "bytes": 3926816,
+      "sha256": "584ed1d1af10605ac5d890cc8a172daa911ed561f2415b79aa54d03f14f6fd1c"
+    },
+    {
+      "path": "listening-papers/cet6-2012-12-1.pdf",
+      "bytes": 3856048,
+      "sha256": "502a1cd6d7e4f9d97e0e06c483d9a84dccc18d8f45676a888092af1fcd85b50a"
+    },
+    {
+      "path": "listening-papers/cet6-2013-06-2.pdf",
+      "bytes": 495271,
+      "sha256": "7c937db37011eb416cd0c78b1077faef5ee1aaf01b3c3db5efe4f09c4c559aaf"
+    },
+    {
+      "path": "listening-papers/cet6-2013-12-1.pdf",
+      "bytes": 345266,
+      "sha256": "61639be0859448dcbf744c22736de5d0bebf614c6772850d3a5adbcc28a28210"
+    },
+    {
+      "path": "listening-papers/cet6-2013-12-2.pdf",
+      "bytes": 358144,
+      "sha256": "616bdab66b724bed3fab7043a5e2e42380f0d750948aea6d835ff48b48d514b4"
+    },
+    {
+      "path": "listening-papers/cet6-2014-06-1.pdf",
+      "bytes": 4389849,
+      "sha256": "dc15fbd05e0b564687ed32e3e28860d60655d35eb1e1652bdc9f72de80f7f9c3"
+    },
+    {
+      "path": "listening-papers/cet6-2014-06-2.pdf",
+      "bytes": 4284432,
+      "sha256": "1a2f306b2faad792c206bc8668023e7185fbf9ee48999c0e98621b997db93294"
+    },
+    {
+      "path": "listening-papers/cet6-2014-06-3.pdf",
+      "bytes": 4184949,
+      "sha256": "98692ed1774ff64cae60e1eae88e18b5ffec9fa2d55be0e213de0af734cdad86"
+    },
+    {
+      "path": "listening-papers/cet6-2014-12-1.pdf",
+      "bytes": 399810,
+      "sha256": "f5e9b9b66bdd7104bb545b7cd685a46eba9402712325a17743ba32f45fff1a27"
+    },
+    {
+      "path": "listening-papers/cet6-2014-12-2.pdf",
+      "bytes": 420833,
+      "sha256": "bec111e58d648ca2d3fe11423d81f5f88e43b1c2f86ba749702be4df44197f10"
+    },
+    {
+      "path": "listening-papers/cet6-2015-06-1.pdf",
+      "bytes": 1460475,
+      "sha256": "3a8c9ea4e93ff537562f5bd9fab8584527051dff740aaf1ee9bc9e360d80fe59"
+    },
+    {
+      "path": "listening-papers/cet6-2015-06-2.pdf",
+      "bytes": 390090,
+      "sha256": "31ec5feb7d1e100118a232d2799b03d856bb8f324d8d3da845bc44bbc1eddec5"
+    },
+    {
+      "path": "listening-papers/cet6-2015-06-3.pdf",
+      "bytes": 389007,
+      "sha256": "f35428e9884e9fa95f57c571494a671281fcb5181a819b66f98b81055938050a"
+    },
+    {
+      "path": "listening-papers/cet6-2015-12-1.pdf",
+      "bytes": 322399,
+      "sha256": "349232b00c1fb86587615a46846d4c6b3c1bcd90403e99645d86913c2c4acfe1"
+    },
+    {
+      "path": "listening-papers/cet6-2015-12-2.pdf",
+      "bytes": 319872,
+      "sha256": "08ab4b59d3e58ddc63a345ff9f3db99763c0c09cd5a1161d3f84d96c9400e0b0"
+    },
+    {
+      "path": "listening-papers/cet6-2015-12-3.pdf",
+      "bytes": 318062,
+      "sha256": "709ef85eba892fd8026c76132ac103cbbb0cc882a51d672e12eac49d11497ad6"
+    }
+  ]
+}
