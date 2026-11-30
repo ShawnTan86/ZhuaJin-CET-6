@@ -29,3 +29,14 @@
 .word-card{max-width:650px;margin:auto}
 .word-card h2{font-size:2.2rem;margin:1.1em 0 .5em}
 .word-definition{font-size:1.2rem;font-weight:600}
+
+.module-nav,.section-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.module-nav a,.section-nav a,.section-nav button{color:var(--ink);text-decoration:none;border:0;background:transparent;border-radius:9px;padding:8px 13px;font:inherit;white-space:nowrap}
+.module-nav a[aria-current=page]{background:#eaf1c7}
+.section-nav{max-width:1220px;margin:auto;padding:10px 0 0;width:92%}
+.section-nav[hidden]{display:none}
+.section-nav a,.section-nav button{padding:5px 10px;font-size:.92rem}
+.section-nav [aria-current=page]{background:#eaf1c7}
+.module-nav a:hover,.section-nav a:hover,.section-nav button:hover{text-decoration:underline}
+.module-nav a:focus-visible,.section-nav :focus-visible{outline:2px solid #788b23}
+@media(max-width:800px){.module-nav,.section-nav{gap:2px}.module-nav a{padding:6px 9px}.section-nav{width:auto;margin:0 14px}}

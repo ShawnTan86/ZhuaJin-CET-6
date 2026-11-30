@@ -92,7 +92,16 @@ document.addEventListener('change',e=>{const el=e.target;
  if(el.id==='minutes')minutes=Number(el.value);
  if(el.dataset.reason){db.records.find(r=>r.id===el.dataset.id).reasons[el.dataset.reason]=el.value;save()}
 });
-function boot(){render();setInterval(clock,500);window.addEventListener('storage',e=>{if(e.key===KEY){try{db=JSON.parse(e.newValue)||initial();render()}catch{notify('读取更新失败，请刷新页面')}}})}
+function openReadingModule(){
+ go(location.hash==='#vocabulary'?'生词本':'训练')
+}
+window.addEventListener('hashchange',openReadingModule);
+document.querySelector('.module-nav').addEventListener('click',e=>{
+ const a=e.target.closest('a');
+ if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ if(a.hash&&a.hash===location.hash){e.preventDefault();openReadingModule()}
+});
+function boot(){if(location.hash==='#vocabulary')page='生词本';render();setInterval(clock,500);window.addEventListener('storage',e=>{if(e.key===KEY){try{db=JSON.parse(e.newValue)||initial();render()}catch{notify('读取更新失败，请刷新页面')}}})}
 boot();
 
 if(location.protocol.startsWith('http') && !broken && !papers().length){

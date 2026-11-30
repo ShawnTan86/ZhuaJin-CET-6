@@ -21,8 +21,15 @@ function validBackup(d){
 $('#restore').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const data=JSON.parse(await f.text());validBackup(data);
  ask('恢复听力备份？','这会用备份中的 '+data.records.length+' 次实测及精听记录替换当前听力数据。',()=>{try{localStorage.setItem(KEY,JSON.stringify(data));db=data;if(screen==='records')records()}catch(err){notice(err.message)}})
  }catch(err){notice('导入失败：'+err.message)}};
+document.addEventListener('keydown',e=>{
+ const control=e.target.closest('[role="button"][data-do]');
+ if(!control||e.repeat||!['Enter',' '].includes(e.key))return;
+ e.preventDefault();getSelection()?.removeAllRanges();control.click()
+});
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-do]');if(!b)return;const act=b.dataset.do,v=b.dataset.val;
+ const selection=getSelection();
+ if(['practiceAnswer','retryAnswer'].includes(act)&&selection&&!selection.isCollapsed&&b.contains(selection.anchorNode)&&b.contains(selection.focusNode))return;
  switch(act){
  case 'mode':mode=v;groupChoice=mode==='exam'?'all':p.groups[0].id;home();break;
  case 'start':if(mode==='exam')setup();else{g=grp(p,groupChoice);const launch=()=>to(studyURL());if(db.reserved[p.audioId])ask('打开预留录音？','这份录音已预留作模考。打开精听后即可看到原文。',launch);else launch()}break;
@@ -32,7 +39,9 @@ document.addEventListener('click',e=>{
  case 'backHome':to('home');break;
  case 'resume':to('exam/'+db.draft.paper);break;
  case 'examPlay':playExam();break;
+ case 'discardExam':discardExam();break;
  case 'submit':submitExam();break;
+ case 'examBrowse':if(screen==='exam')showExamQuestions(v);break;
  case 'examAnswer':{const [n,a]=v.split('|');if(update(d=>{if(d.draft?.id!==session.id)throw Error('实测状态已变更');d.draft.answers[n]=a})){session.answers[n]=a;b.closest('.qbox').querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));examStatus()}break}
  case 'panel':mobilePanel=v;$('.learn').dataset.panel=v;break;
  case 'play':if(!audio.paused)audio.pause();else{if(audio.currentTime<g.start||audio.currentTime>=g.end-.06)audio.currentTime=g.start;play()}break;
@@ -75,6 +84,11 @@ document.addEventListener('change',e=>{const n=e.target;
 });
 document.addEventListener('input',e=>{if(e.target.id==='scrub'){current='';pausedCue='';audio.currentTime=Number(e.target.value);sync()}});
 window.addEventListener('pagehide',()=>{if(screen==='exam'&&session){session.interrupted=!!session.played&&!session.done||session.interrupted;checkpoint()}});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('.module-nav a, #sectionNav a');
+ if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ if(a.getAttribute('href')==='#home'&&location.hash==='#home'){e.preventDefault();route()}
+});
 window.addEventListener('hashchange',route);
 window.addEventListener('storage',e=>{if(e.key!==KEY)return;db=read();if(screen==='exam'&&session&&db.draft?.id!==session.id){stopMedia();session=null;to('records')}else if(screen==='records')records();else if(screen==='saved')saved()});
 try{db=read();validBackup(db);route()}catch(err){el.textContent='听力材料或学习记录读取失败：'+err.message}

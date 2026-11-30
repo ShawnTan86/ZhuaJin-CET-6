@@ -1,14 +1,14 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const root = $('#app');
-const KEY = 'zhuajin-cet6-reading-v1';
+const KEY = readingWorkbookKey;
 const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = ms => {const s=Math.floor(Math.max(0,ms)/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const date = t => new Date(t).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
 const names={cloze:'选词填空',match:'长篇匹配',detail:'仔细阅读'};
 const modes={one:['单篇阅读','5 题',10],two:['双篇阅读','10 题',20],full:['整套阅读','30 题',40],cloze:['选词填空','10 题',7],match:['长篇匹配','10 题',13]};
 const reasons=['','单词或词组不熟','没找到原文依据','没认出同义替换','漏看限定词','句子结构没理解','推断超出原文','时间不够','其他'];
-const initial=()=>({version:1,papers:[],records:[],draft:null,reserved:[],vocabulary:[]});
+const initial=emptyReadingWorkbook;
 let db=initial(), broken=false;
 try{const raw=localStorage.getItem(KEY);if(raw)db=JSON.parse(raw)}catch{broken=true}
 const papers=()=>[...(window.PAPERS||[]),...db.papers];
@@ -33,7 +33,19 @@ function confirmBox(title,text,yes){const d=$('#dialog');$('#dialogTitle').textC
 function go(t){if(page==='生词本'&&t!==page)vocab.leave();page=t;render();window.scrollTo(0,0)}
 function render(){
  if(broken){root.textContent='浏览器记录无法读取。请先保留浏览器数据，使用备份在其他浏览器恢复。';return}
- $('#nav').innerHTML=['训练','记录','错题本','生词本','题库'].map(t=>btn(t==='训练'?'阅读':t,'page',t,(t===page||(t==='训练'&&page==='作答')||(t==='记录'&&page==='复盘'))?'active':'')).join('')+'<a class="listen-nav" href="listening.html">听力</a>';
+ const inBook=page==='生词本';
+ document.querySelectorAll('.module-nav a').forEach(a=>{
+  if(a.dataset.module===(inBook?'生词本':'阅读'))a.setAttribute('aria-current','page');
+  else a.removeAttribute('aria-current')
+ });
+ const sub=$('#sectionNav');
+ sub.hidden=inBook;
+ if(!inBook){
+  const selected=({'作答':'训练','复盘':'记录'})[page]||page;
+  sub.innerHTML=[['训练','阅读训练'],['记录','阅读记录'],['错题本','阅读错题本'],['题库','历年阅读']].map(([value,label])=>
+   '<button type="button" data-action="page" data-value="'+value+'"'+(selected===value?' aria-current="page"':'')+'>'+label+'</button>').join('')
+ }
+
  if(page==='训练')home();if(page==='作答')exam();if(page==='复盘')review();if(page==='记录')historyView();if(page==='错题本')mistakes();if(page==='题库')library();if(page==='生词本')vocab.show();
 }
 function answeredByPaper(){
@@ -161,3 +173,15 @@ function mistakes(){
  const groups=[...wrongGroups().values()].reverse().filter(({r,x})=>wrongFilter==='全部'||(wrongFilter==='待巩固')!==right(r,x.q));
  root.innerHTML=title('错题本','按最近一次作答查看待巩固的题目。')+'<p class="below"><a href="listening.html#mistakes">查看听力错题</a></p>'+'<div class="bar">'+['全部','待巩固','重做答对'].map(k=>btn(k,'filter',k,'chip '+(k===wrongFilter?'active':''))).join('')+'</div><div class="list block">'+(groups.map(({r,x})=>'<section class="panel"><div class="split"><small>'+esc(paper(r.paper).title)+' · '+esc(x.s.title)+'</small>'+btn('重做此题','retry',JSON.stringify([r.paper,x.q.n]))+'</div>'+card(r,x)+'</section>').join('')||'<p class="empty">这里还没有符合条件的错题。</p>')+'</div>';
 }
+
+const vocab=createVocabulary({
+ words:()=>db.vocabulary||[], esc, notify,
+ commit(next){
+  const previous=db.vocabulary;
+  db.vocabulary=next;
+  if(save())return true;
+  db.vocabulary=previous;
+  return false
+ },
+ afterSave(){if(page==='生词本')render()}
+});

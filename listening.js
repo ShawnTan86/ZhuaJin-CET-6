@@ -31,7 +31,13 @@ function route(){
  if(screen==='exam'&&session){session.interrupted||=session.played&&!session.done;checkpoint()}
  stopMedia();const parts=location.hash.slice(1).split('/').map(decodeURIComponent);
  screen=parts[0]||'home';db=read();p=paper(parts[1])||p||bank[0];
- document.querySelectorAll('header nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+({study:'home',exam:'home',review:'records'}[screen]||screen)?'page':'false'));
+ const subRoute=({archiveTrack:'archive',review:'records'})[screen]||screen;
+ const tab=['archive','records','mistakes','saved'].includes(subRoute)?subRoute:'home';
+ document.querySelector('.module-nav [data-module="听力"]').setAttribute('aria-current','page');
+ document.querySelectorAll('#sectionNav a').forEach(a=>{
+  if(a.hash==='#'+tab)a.setAttribute('aria-current','page');
+  else a.removeAttribute('aria-current')
+ });
  if(screen==='archive'){archiveView();return}if(screen==='archiveTrack'){archiveTrack(parts[1]);return}
  if(screen==='study'){
   g=grp(p,parts[2])||p.groups[0];current='';loop=false;follow=true;expanded.clear();mobilePanel='text';heardSession=false;
@@ -46,12 +52,12 @@ function route(){
 function home(){
  if(!grp(p,groupChoice)&&groupChoice!=='all')groupChoice=mode==='study'?p.groups[0].id:'all';
  if(mode==='study'&&groupChoice==='all')groupChoice=p.groups[0].id;
- const exposed=Object.keys(db.seen).some(k=>k.startsWith(p.audioId+'|'));
+ const exposed=Object.keys(db.seen).some(k=>k.startsWith(p.audioId+'|'))||(db.draft?.played&&paper(db.draft.paper).audioId===p.audioId);
  const held=!!db.reserved[p.audioId];
  const opts=(mode==='exam'?O('all','整套听力 · '+p.groups.reduce((n,x)=>n+x.questions.length,0)+' 题',groupChoice==='all'):'')+p.groups.map(x=>O(x.id,x.title+' · '+x.questions.length+' 题',groupChoice===x.id)).join('');
  el.innerHTML=section('听力训练','选择年份与套卷。更多原始录音可在「历年听力」查看。')+
  (db.draft?'<div class="resume split"><span>未交卷 · '+E(paper(db.draft.paper).title)+' · '+Object.keys(db.draft.answers).length+' 题已答</span>'+B('继续实测','resume','','primary')+'</div>':'')+
- '<div class="homegrid"><section class="panel"><h2>选择训练</h2><div class="listen-modes">'+[['study','逐句精听','点原文跳播，可变速和循环'],['exam','真题实测','原速连播，交卷后查看解析']].map(([v,t,s])=>B('<b>'+t+'</b><small>'+s+'</small>','mode',v,v===mode?'selected':'')).join('')+'</div><div class="controls"><label>年份<select id="listenYear">'+[...new Set(bank.map(x=>x.id.slice(5,9)))].sort().reverse().map(y=>O(y,y,y===p.id.slice(5,9))).join('')+'</select></label><label>真题套卷<select id="paperSelect">'+bank.filter(x=>x.id.slice(5,9)===p.id.slice(5,9)).map(x=>O(x.id,x.title,p===x)).join('')+'</select></label><label>训练范围<select id="groupSelect">'+opts+'</select></label></div><div class="actions">'+(p.groups.filter(x=>groupChoice==='all'||x.id===groupChoice).every(x=>hasMedia(x.src))?B(mode==='study'?'进入精听':'试音并准备实测','start','','primary'):'<p>缺少本卷录音。'+packHelp+'</p>')+'<small>'+(held?'已预留作模考':exposed?'这份录音已有播放记录':'这份录音尚无训练记录')+'</small></div></section>'+
+ '<div class="homegrid"><section class="panel"><h2>选择训练</h2><div class="listen-modes">'+[['study','逐句精听','逐句播放，可变速和循环'],['exam','真题实测','原速连播，交卷后查看解析']].map(([v,t,s])=>B('<b>'+t+'</b><small>'+s+'</small>','mode',v,v===mode?'selected':'')).join('')+'</div><div class="controls"><label>年份<select id="listenYear">'+[...new Set(bank.map(x=>x.id.slice(5,9)))].sort().reverse().map(y=>O(y,y,y===p.id.slice(5,9))).join('')+'</select></label><label>真题套卷<select id="paperSelect">'+bank.filter(x=>x.id.slice(5,9)===p.id.slice(5,9)).map(x=>O(x.id,x.title,p===x)).join('')+'</select></label><label>训练范围<select id="groupSelect">'+opts+'</select></label></div><div class="actions">'+(p.groups.filter(x=>groupChoice==='all'||x.id===groupChoice).every(x=>hasMedia(x.src))?B(mode==='study'?'进入精听':'试音并准备实测','start','','primary'):'<p>缺少本卷录音。'+packHelp+'</p>')+'<small>'+(held?'已预留作模考':exposed?'这份录音已有播放记录':'这份录音尚无训练记录')+'</small></div></section>'+
  '<aside class="panel rail paper-card"><h2>我的听力</h2><div class="smallstats"><div><b>'+db.records.length+'</b><small>已交卷</small></div><div><b>'+Object.keys(db.saved).length+'</b><small>已收藏难句</small></div></div><div class="actions">'+B(held?'取消预留':'预留这份录音','reserve')+'</div><p class="meta below">预留的录音在进入精听前会提醒。</p></aside></div><p class="meta block paper-source">'+(p.note?E(p.note)+'　':'')+(p.sources||[]).filter(s=>/^https?:\/\//.test(s.url)).map(s=>'<a target="_blank" rel="noreferrer" href="'+E(s.url)+'">'+E(s.label)+'</a>').join('　')+'</p>';
 }
 function studyURL(c=''){return ['study',p.id,g.id,...(c?[c]:[])].map(encodeURIComponent).join('/')}
@@ -79,7 +85,7 @@ function focusCue(id,record=true){
 function styleCue(c){
  document.querySelectorAll('.line.current').forEach(n=>n.classList.remove('current'));
  if(!c)return;const n=document.getElementById('line-'+c.id);if(!n)return;n.classList.add('current');
- if(follow&&shown){const pane=$('#lines');const off=n.getBoundingClientRect().top-pane.getBoundingClientRect().top;if(off<0||off+n.offsetHeight>pane.clientHeight)pane.scrollTop+=off-pane.clientHeight*.3}
+ if(follow&&shown&&getSelection()?.isCollapsed&&!$('#wordDialog').open){const pane=$('#lines');const off=n.getBoundingClientRect().top-pane.getBoundingClientRect().top;if(off<0||off+n.offsetHeight>pane.clientHeight)pane.scrollTop+=off-pane.clientHeight*.3}
 }
 function sync(){
  if(!g||audio.readyState<1)return;
@@ -111,16 +117,51 @@ audio.onended=()=>{if(screen==='exam')advanceExam();else sync()};
 function tick(){if(!audio.paused)sync();requestAnimationFrame(tick)}requestAnimationFrame(tick);
 function renderStudy(){
  el.classList.add('withplayer');
- el.innerHTML=section(g.title,p.title+' · 逐句精听')+'<div class="study-tabs bar">'+B('原文','panel','text')+B('题目','panel','questions')+'</div><div class="learn" data-panel="'+mobilePanel+'"><section class="panel transcript"><div class="split study-head"><h2>同步原文</h2><div class="bar">'+B(shown?'隐藏原文':'显示原文','show','','smalltoggle')+B('回到当前句','follow','','smalltoggle')+'</div></div><div id="lines" class="scrollpane sentences"></div></section><section class="panel questions"><h2>本段题目</h2><div class="scrollpane" id="studyQs"></div></section></div>';
+ el.innerHTML=section(g.title,p.title+' · 逐句精听')+'<div class="study-tabs bar">'+B('原文','panel','text')+B('题目','panel','questions')+'</div><div class="learn" data-panel="'+mobilePanel+'"><section class="panel transcript"><div class="split study-head"><div><h2>同步原文</h2><small>点左侧 ▶ 从该句播放；在原文中划词可查义或收藏。</small></div><div class="bar">'+B(shown?'隐藏原文':'显示原文','show','','smalltoggle')+B('回到当前句','follow','','smalltoggle')+'</div></div><div id="lines" class="scrollpane sentences"></div></section><section class="panel questions"><h2>本段题目</h2><div class="scrollpane" id="studyQs"></div></section></div>';
  $('#lines').addEventListener('wheel',()=>follow=false,{passive:true});$('#lines').addEventListener('touchmove',()=>follow=false,{passive:true});$('#lines').addEventListener('pointerdown',e=>{if(e.target===$('#lines'))follow=false});
+ $('#lines').dataset.wordSource=p.title+' · '+g.title;
  lines();studyQs();
  player.hidden=false;player.innerHTML='<div class="bar"><input id="scrub" type="range" min="'+g.start+'" max="'+g.end+'" step=".01" value="'+g.start+'" aria-label="音频位置"><span id="studyTime" class="progress-time"></span></div><div class="bar">'+B('播放','play','','primary')+B('刚才这句','again')+'<label>速度 <select id="speed">'+[.75,.9,1,1.25].map(v=>O(v,v+'×',v===speed)).join('')+'</select></label>'+B('循环本句','loop')+B('句末暂停','stopEach')+B('这句听懂了','understood')+'</div>';toggles()
 }
+function transcriptLine(c){
+ const timed=Number.isFinite(c.start);
+ const stamp=timed?time(c.start-g.start):'句首待定位';
+ const label=stamp+(timed&&c.speaker?'　'+E(c.speaker):'');
+ const playButton=timed?'<button type="button" class="cue-play" data-do="cue" data-val="'+E(c.id)+'" aria-label="从 '+stamp+' 播放这一句" title="从这一句播放">▶</button>':'';
+ const text='<div class="sentence"><small>'+label+'</small><span class="en" lang="en" data-word-text data-translation="'+E(c.zh||'')+'">'+E(c.text)+'</span></div>';
+ const nearby=timed?'':B('听附近原文','nearCue',c.id);
+ const translate=c.zh?B('释义','zh',c.id):'';
+ const star=timed?B(db.saved[slug(p.id,g.id,c.id)]?'★ 已收藏':'☆ 收藏','star',c.id):'';
+ const translation=expanded.has(c.id)?'<p class="translation">'+E(c.zh)+'</p>':'';
+ return '<div class="line" id="line-'+E(c.id)+'">'+playButton+text+'<div class="line-tools">'+nearby+translate+star+'</div>'+translation+'</div>'
+}
 function lines(){
  const pane=$('#lines'),pos=pane.scrollTop;
- pane.innerHTML=shown?g.cues.map(c=>!Number.isFinite(c.start)?'<div class="line"><div class="sentence"><small>句首待定位</small><span class="en">'+E(c.text)+'</span></div><div class="line-tools">'+B('听附近原文','nearCue',c.id)+(c.zh?B('释义','zh',c.id):'')+'</div>'+(expanded.has(c.id)?'<p class="translation">'+E(c.zh)+'</p>':'')+'</div>':'<div class="line" id="line-'+E(c.id)+'"><button type="button" class="sentence" data-do="cue" data-val="'+E(c.id)+'"><small>'+time(c.start-g.start)+(c.speaker?'　'+E(c.speaker):'')+'</small><span class="en" lang="en">'+E(c.text)+'</span></button><div class="line-tools">'+(c.zh?B('释义','zh',c.id):'')+B(db.saved[slug(p.id,g.id,c.id)]?'★ 已收藏':'☆ 收藏','star',c.id)+'</div>'+(expanded.has(c.id)?'<p class="translation">'+E(c.zh)+'</p>':'')+'</div>').join(''):'<p class="empty">原文已隐藏，可先独立听一遍。</p>';
+ pane.innerHTML=shown?g.cues.map(transcriptLine).join(''):'<p class="empty">原文已隐藏，可先独立听一遍。</p>';
  pane.scrollTop=pos;styleCue(currentCue(audio.currentTime))
 }
 function toggles(){for(const [act,on] of [['loop',loop],['stopEach',stopEach]]){const b=$('[data-do="'+act+'"]');if(b){b.classList.toggle('done',on);b.setAttribute('aria-pressed',String(on))}}}
-function options(q,a,action){return Object.entries(q.options).map(([k,v])=>'<button type="button" class="opt" aria-pressed="'+String(a===k)+'" data-do="'+action+'" data-val="'+q.n+'|'+k+'"><strong>'+k+'</strong><span class="en" lang="en">'+E(v)+'</span></button>').join('')}
-function studyQs(){const a=db.practice[practiceKey()];$('#studyQs').innerHTML=g.questions.map(q=>'<div class="qbox"><h3>'+q.n+'. '+E(q.prompt)+'</h3>'+options(q,a?.answers[q.n],'practiceAnswer')+(a?.answers[q.n]?'<p class="result-note">'+(a.answers[q.n]===q.answer?'答对':'参考答案 '+q.answer)+' · '+E(q.analysis)+'</p>':'')+'</div>').join('')}
+function options(q,a,action){
+ const selectable=action!=='examAnswer';
+ const tag=selectable?'div':'button';
+ const attrs=selectable?'role="button" tabindex="0"':'type="button"';
+ return Object.entries(q.options).map(([k,v])=>'<'+tag+' '+attrs+' class="opt" aria-pressed="'+String(a===k)+'" data-do="'+action+'" data-val="'+q.n+'|'+k+'"><strong>'+k+'</strong><span class="en" lang="en" '+(selectable?'data-word-text':'')+'>'+E(v)+'</span></'+tag+'>').join('')
+}
+function studyQs(){const a=db.practice[practiceKey()];$('#studyQs').innerHTML=g.questions.map(q=>'<div class="qbox" data-word-source="'+E(p.title+' · '+g.title+' · 第 '+q.n+' 题')+'"><h3>'+q.n+'. <span data-word-text data-translation="'+E(cueAt(g,q.asked)?.zh||'')+'">'+E(q.prompt)+'</span></h3>'+options(q,a?.answers[q.n],'practiceAnswer')+(a?.answers[q.n]?'<p class="result-note">'+(a.answers[q.n]===q.answer?'答对':'参考答案 '+q.answer)+' · '+E(q.analysis)+'</p>':'')+'</div>').join('')}
+
+function readWordBook(){
+ const raw=localStorage.getItem(readingWorkbookKey);
+ return raw===null?emptyReadingWorkbook():JSON.parse(raw)
+}
+const vocab=createVocabulary({
+ esc:E,notify:notice,
+ words(){try{return readWordBook().vocabulary||[]}catch{return []}},
+ commit(next){
+  try{
+   const book=readWordBook();
+   if(book.version!==1||!Array.isArray(book.records)||!Array.isArray(book.vocabulary??[]))throw Error();
+   book.vocabulary=next;
+   localStorage.setItem(readingWorkbookKey,JSON.stringify(book));return true
+  }catch{notice('生词本未能保存，请检查阅读数据和浏览器存储空间。');return false}
+ }
+});
