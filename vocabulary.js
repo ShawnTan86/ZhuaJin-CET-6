@@ -34,6 +34,12 @@ const vocab = (() => {
   }
   return text.trim()
  }
+ function meaningsFor(term){
+  const lookup=key(term), dictionary=window.WORD_GLOSSES||{};
+  const saved=words().filter(w=>key(w.term)===lookup).map(w=>w.meaning);
+  const entries=Object.hasOwn(dictionary,lookup)?dictionary[lookup]:[];
+  return [...new Set([...saved,...entries].filter(Boolean))]
+ }
  function selection(){
   const sel=getSelection();
   if(dialog.open||!sel.rangeCount||sel.isCollapsed){picker.hidden=true;return}
@@ -47,17 +53,16 @@ const vocab = (() => {
   const passage=$('#passageDialog');
   const host=passage.open?passage:document.body;
   if(picker.parentElement!==host)host.append(picker);
+  $('#pickTerm').textContent=term;
+  $('#pickMeaning').textContent=meaningsFor(term)[0]||'暂无中文释义，可加入生词本后补充。';
   picker.hidden=false;
   const rect=range.getBoundingClientRect();
   picker.style.left=Math.max(5,Math.min(rect.left,innerWidth-picker.offsetWidth-6))+'px';
   picker.style.top=Math.max(4,Math.min(innerHeight-picker.offsetHeight-4,rect.top>picker.offsetHeight+8?rect.top-picker.offsetHeight-5:rect.bottom+5))+'px'
  }
  function openEditor(term,example,id){
-  const existing=words().filter(w=>key(w.term)===key(term));
-  const current=existing.find(w=>w.id===id);
-  const dictionary=window.WORD_GLOSSES||{};
-  const lookup=key(term);
-  const meanings=[...new Set([...existing.map(w=>w.meaning),...(Object.hasOwn(dictionary,lookup)?dictionary[lookup]:[])].filter(Boolean))];
+  const current=id?words().find(w=>w.id===id):null;
+  const meanings=meaningsFor(term);
   editing={term,example,id};picker.hidden=true;
   $('#wordTerm').textContent=term;$('#wordExample').textContent=example.text;$('#wordSource').textContent=example.source;
   $('#wordMeaning').value=current?current.meaning:meanings[0]||'';
@@ -130,9 +135,9 @@ const vocab = (() => {
   session.face=false;session.hint=false;practice()
  }
  document.addEventListener('selectionchange',selection);
- document.addEventListener('scroll',()=>{picker.hidden=true},true);
- picker.addEventListener('pointerdown',e=>e.preventDefault());
- picker.addEventListener('click',()=>{if(selected)openEditor(selected.term,selected.example)});
+ document.addEventListener('scroll',e=>{if(!picker.contains(e.target))picker.hidden=true},true);
+ $('#pickAdd').addEventListener('pointerdown',e=>e.preventDefault());
+ $('#pickAdd').addEventListener('click',()=>{if(selected)openEditor(selected.term,selected.example)});
  dialog.querySelector('form').addEventListener('submit',e=>{e.preventDefault();saveWord()});
  dialog.addEventListener('close',()=>{editing=null;window.speechSynthesis?.cancel()});
  document.addEventListener('click',e=>{

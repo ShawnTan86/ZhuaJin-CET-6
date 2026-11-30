@@ -16,7 +16,10 @@
  .controls select{min-width:0;width:100%}
 }
 
-#wordPick{position:fixed;z-index:20;background:var(--ink,#263126);color:white;padding:7px 12px}
+#wordPick{position:fixed;z-index:20;display:flex;align-items:center;gap:12px;width:max-content;max-width:min(26rem,calc(100vw - 12px));padding:10px 12px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 3px 14px #26302626}
+.word-preview{min-width:0;max-height:30vh;overflow:auto;overflow-wrap:anywhere;line-height:1.45}
+#pickTerm{display:block;margin-bottom:3px}
+#pickAdd{flex:none;padding:5px 9px;background:var(--ink);color:white}
 #wordPick[hidden]{display:none}
 #wordDialog{max-height:85dvh;overflow:auto}
 #wordDialog h2,.word-card h2{overflow-wrap:anywhere}

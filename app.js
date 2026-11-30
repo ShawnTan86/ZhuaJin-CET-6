@@ -154,7 +154,7 @@ function card(r,x,open=false){
   btn('查看全文','passage',JSON.stringify([r.id,q.n]),'link')+picker+'</details>';
 }
 function review(){const r=db.records.find(x=>x.id===viewId);if(!r){go('记录');return}const xs=entries(r);const good=xs.filter(({q})=>right(r,q)).length;
- root.innerHTML=title('训练复盘',esc(paper(r.paper).title)+' · '+esc(r.label)+' · '+date(r.end))+'<section class="panel rail"><div class="stats">'+[['答对题数',good+' / '+xs.length],['实际用时',fmt(duration(r))],['推荐计时',r.limit+' 分钟'],['漏答',xs.length-Object.keys(r.answers).length]].map(([a,b])=>'<div><small>'+a+'</small><b class="big">'+b+'</b></div>').join('')+'</div><p class="meta below">'+Object.entries(r.spent).map(([si,t])=>esc(paper(r.paper).sections[si].title)+' '+fmt(t)).join('　·　')+'</p></section><h2 class="block">逐题解析</h2><p class="meta">选中英文单词或短语，可加入生词本。</p><div class="list">'+xs.map(x=>card(r,x,!right(r,x.q))).join('')+'</div>';
+ root.innerHTML=title('训练复盘',esc(paper(r.paper).title)+' · '+esc(r.label)+' · '+date(r.end))+'<section class="panel rail"><div class="stats">'+[['答对题数',good+' / '+xs.length],['实际用时',fmt(duration(r))],['推荐计时',r.limit+' 分钟'],['漏答',xs.length-Object.keys(r.answers).length]].map(([a,b])=>'<div><small>'+a+'</small><b class="big">'+b+'</b></div>').join('')+'</div><p class="meta below">'+Object.entries(r.spent).map(([si,t])=>esc(paper(r.paper).sections[si].title)+' '+fmt(t)).join('　·　')+'</p></section><h2 class="block">逐题解析</h2><p class="meta">选中英文单词或短语即可查看中文释义，也可加入生词本。</p><div class="list">'+xs.map(x=>card(r,x,!right(r,x.q))).join('')+'</div>';
 }
 function wrongGroups(){const m=new Map();for(const r of db.records)for(const x of entries(r)){const key=JSON.stringify([r.paper,x.q.n]);if(!right(r,x.q)||m.has(key))m.set(key,{r,x})}return m}
 function mistakes(){
