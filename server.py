@@ -17,6 +17,8 @@ CACHE = ROOT / ".local" / "2023-06-1.source"
 CACHE_LOCK = threading.Lock()
 ASSETS = {
     "/": ("index.html", "text/html"),
+    "/root-cards.html": ("root-cards.html", "text/html"),
+    "/root-cards.js": ("root-cards.js", "text/javascript"),
     "/index.html": ("index.html", "text/html"),
     "/listening.html": ("listening.html", "text/html"),
     "/listening.css": ("listening.css", "text/css"),

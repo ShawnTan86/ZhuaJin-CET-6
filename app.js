@@ -39,8 +39,9 @@ function render(){
   else a.removeAttribute('aria-current')
  });
  const sub=$('#sectionNav');
- sub.hidden=inBook;
- if(!inBook){
+ sub.setAttribute('aria-label',inBook?'生词本导航':'阅读导航');
+ if(inBook)sub.innerHTML='<a href="#vocabulary" aria-current="page">我的生词</a><a href="root-cards.html">词根记忆卡</a>';
+ else{
   const selected=({'作答':'训练','复盘':'记录'})[page]||page;
   sub.innerHTML=[['训练','阅读训练'],['记录','阅读记录'],['错题本','阅读错题本'],['题库','历年阅读']].map(([value,label])=>
    '<button type="button" data-action="page" data-value="'+value+'"'+(selected===value?' aria-current="page"':'')+'>'+label+'</button>').join('')
